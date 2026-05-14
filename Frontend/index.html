@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Task Manager</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <div class="app">
+    <header>
+      <div class="header-inner">
+        <h1>TASK<span>OS</span></h1>
+        <p class="subtitle">Manage. Track. Destroy.</p>
+      </div>
+    </header>
+
+    <main>
+      <!-- FORM -->
+      <section class="form-panel">
+        <h2 id="form-title">+ New Task</h2>
+        <input type="hidden" id="edit-id" />
+        <div class="field">
+          <label>TITLE *</label>
+          <input type="text" id="title" placeholder="What needs to be done?" />
+        </div>
+        <div class="field">
+          <label>DESCRIPTION</label>
+          <textarea id="description" rows="3" placeholder="Any details..."></textarea>
+        </div>
+        <div class="field">
+          <label>STATUS</label>
+          <select id="status">
+            <option value="pending">⏳ Pending</option>
+            <option value="in-progress">🔄 In Progress</option>
+            <option value="done">✅ Done</option>
+          </select>
+        </div>
+        <div class="form-btns">
+          <button id="submit-btn" onclick="submitTask()">CREATE TASK</button>
+          <button id="cancel-btn" onclick="cancelEdit()" style="display:none">CANCEL</button>
+        </div>
+      </section>
+
+      <!-- FILTER -->
+      <div class="filter-bar">
+        <span>FILTER:</span>
+        <button class="filter-btn active" onclick="filterTasks('all', this)">ALL</button>
+        <button class="filter-btn" onclick="filterTasks('pending', this)">PENDING</button>
+        <button class="filter-btn" onclick="filterTasks('in-progress', this)">IN PROGRESS</button>
+        <button class="filter-btn" onclick="filterTasks('done', this)">DONE</button>
+      </div>
+
+      <!-- TASK LIST -->
+      <section class="task-list" id="task-list">
+        <div class="loading">Loading tasks...</div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
