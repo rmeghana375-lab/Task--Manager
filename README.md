@@ -26,7 +26,75 @@ frontend and a robust REST API backend connected to MongoDB.
 - 🔍 Filter tasks by status — Pending, In Progress, Done
 - 💾 All data persisted in MongoDB
 - 🌐 REST API testable via Postman
+  
+## 📁 Folder Structure
+- task-manager/
+├── Backend/
+│   ├── app.py           # Flask app entry point
+│   ├── config.py        # MongoDB connection config
+│   ├── models.py        # Data serializer
+│   ├── routes.py        # All API endpoints
+│   └── requirements.txt
+├── Frontend/
+│   ├── index.html       # UI structure
+│   ├── style.css        # Styling
+│   └── script.js        # API calls & DOM logic
+├── .gitignore
+└── README.md
 
 ---
 
-## 📁 Folder Structure
+## 🚀 How to Run Locally
+
+### 1. Clone the repo
+```bash
+git clone https://github.com/YOUR_USERNAME/task-manager.git
+cd task-manager
+```
+
+### 2. Install backend dependencies
+```bash
+cd Backend
+pip install -r requirements.txt
+```
+
+### 3. Start MongoDB
+```bash
+mongod
+```
+
+### 4. Start Flask server
+```bash
+python app.py
+```
+
+### 5. Open the frontend
+Open `Frontend/index.html` in your browser.
+
+---
+
+## 🔌 API Endpoints
+
+| Method   | Endpoint              | Description        |
+|----------|-----------------------|--------------------|
+| `GET`    | `/api/tasks/`         | Get all tasks      |
+| `GET`    | `/api/tasks/<id>`     | Get single task    |
+| `POST`   | `/api/tasks/`         | Create a new task  |
+| `PUT`    | `/api/tasks/<id>`     | Update a task      |
+| `DELETE` | `/api/tasks/<id>`     | Delete a task      |
+
+---
+
+## 📬 Sample API Request (POST)
+
+```json
+{
+  "title": "Build portfolio website",
+  "description": "Use HTML, CSS and JS",
+  "status": "in-progress"
+}
+```
+
+---
+
+
